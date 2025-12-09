@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.geometry.Insets?>
+<?import java.net.URL?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:id="rootPane"
+           fx:controller="com.comp2042.HomePageController"
+           prefWidth="800" prefHeight="900"
+           style="-fx-background-color: #1a1a2e;">
+
+    <!-- Background Image (FULLSCREEN FIX) -->
+    <ImageView pickOnBounds="true" preserveRatio="false"
+               fitWidth="${rootPane.width}" fitHeight="${rootPane.height}">
+        <image>
+            <Image url="@/homepage_background.jpg"/>
+        </image>
+    </ImageView>
+
+    <!-- Dark Overlay (ALSO FULLSCREEN FIX) -->
+    <StackPane style="-fx-background-color: rgba(0, 0, 0, 0.4);"
+               maxWidth="Infinity" maxHeight="Infinity"/>
+
+    <!-- Main Content -->
+    <VBox alignment="CENTER" spacing="30">
+        <padding>
+            <Insets top="80" bottom="80" left="50" right="50"/>
+        </padding>
+
+        <!-- TETRIS TITLE -->
+        <Text text="TETRIS"
+              style="-fx-font-size: 100px; -fx-font-weight: bold; -fx-fill: linear-gradient(to bottom, #FF6B6B, #FFD93D); -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.8), 20, 0, 0, 5);"
+              translateY="-50"/>
+
+        <Text text="The only game where perfection is REQUIRED"
+              style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-fill: #FDA085; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.8), 10, 0, 0, 2);"
+              translateY="-40"/>
+
+        <!-- Button Container -->
+        <VBox alignment="CENTER" spacing="20" translateY="20">
+
+            <Button fx:id="startButton" text="START GAME"
+                    onAction="#startGame"
+                    prefWidth="300" prefHeight="60"
+                    style="-fx-background-color: #4CAF50;"/>
+
+            <Button fx:id="rulesButton" text="RULE BOOK"
+                    onAction="#showRules"
+                    prefWidth="300" prefHeight="60"
+                    style="-fx-background-color: #2196F3;"/>
+
+            <Button fx:id="settingsButton" text="AUDIO SETTINGS"
+                    onAction="#openSettings"
+                    prefWidth="300" prefHeight="60"
+                    style="-fx-background-color: #FF9800;"/>
+
+            <Button fx:id="restartButton" text="RESTART GAME"
+                    onAction="#restartGame"
+                    prefWidth="300" prefHeight="60"
+                    style="-fx-background-color: #FFC107;"/>
+
+            <Button fx:id="quitButton" text="QUIT GAME"
+                    onAction="#quitGame"
+                    prefWidth="300" prefHeight="60"
+                    style="-fx-background-color: #F44336;"/>
+        </VBox>
+
+        <Text text="Use Arrow Keys or WASD to Play"
+              style="-fx-font-size: 16px; -fx-fill: #AAAAAA;"
+              translateY="40"/>
+
+    </VBox>
+
+    <stylesheets>
+        <URL value="@home_buttons.css"/>
+    </stylesheets>
+
+</StackPane>
+
+
+
